@@ -8,6 +8,8 @@ def greet():
 def get_data():
     with open("students.json","r") as file:
         return json.load(file)
+def save_data():
+
 @app.get('/student')    
 def student():
     return get_data()    
@@ -71,7 +73,7 @@ def paginate_student(page:int= Query(1,ge=1,description="which page do you want"
          "total_student":total_student   
     }
 #this is for field validator
-class student(BaseModel):
+class Student(BaseModel):
     id :str=Field(...,examples=["S001"])
     name:str =Field(...,min_length=0,max_length=100)
     age: int
@@ -95,7 +97,7 @@ class student(BaseModel):
             return "fail"
 
     
-s =student(id="S001",
+s =Student(id="S001",
            name="arrrav",
            age=22,
            course="cs",
@@ -112,3 +114,13 @@ model_dumpp()
 data= s.model_dump()
 print(data)
 print(type(data))
+
+
+
+"""
+crud operations
+"""
+@app.post("/create",status_code=201)
+def create_student(student:Student):
+    data =get_data()
+    data[student.id] = student.model_dump(exclude={"id"})
