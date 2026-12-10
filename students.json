@@ -1,10 +1,10 @@
 {
     "S001": {
-        "name": "Aarav Sharma",
-        "age": 25,
-        "course": "Django",
-        "marks": 100,
-        "email": "aarav1234@example.com"
+        "name": "Dandy",
+        "age": 16,
+        "course": "commerce",
+        "marks": 95,
+        "email": "user@example.com"
     },
     "S002": {
         "name": "Diya Patel",

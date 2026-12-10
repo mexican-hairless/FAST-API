@@ -149,5 +149,14 @@ def update_student(
             status_code=404,
             detail=f"student with id {student_id} not found"                )
     existing= data[student_id]
-    
+   
+    update= student_update.model_dump
+
+    for key,value in update.items():
+        existing[key]= value
+    student= Student(id =student_id,**existing )
+    data[student_id]= student.model_dump(exclude=["id","grade"])
+    save_data(data) 
+    return {"message:student update successfully"}    
+
     
