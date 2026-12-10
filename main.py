@@ -8,7 +8,9 @@ def greet():
 def get_data():
     with open("students.json","r") as file:
         return json.load(file)
-def save_data():
+def save_data(data):
+    with open("students.json","w") as file:
+        json.dump(data,file,indent=4)
 
 @app.get('/student')    
 def student():
@@ -120,7 +122,32 @@ print(type(data))
 """
 crud operations
 """
+
+    
 @app.post("/create",status_code=201)
 def create_student(student:Student):
     data =get_data()
-    data[student.id] = student.model_dump(exclude={"id"})
+    data[student.id] = student.model_dump(exclude={"id","grade"})
+    save_data(data)
+    return {"message:stuent created sucessfully",student}
+#update
+class StudentUpdate(BaseModel):
+    name: str|None = Field(None,min_length=2, max_length=50)
+    age : int|None  = Field(None,gt=0,lt=100)
+    course :str|None = Field(None,max_length=50)
+    marks: int|None  =Field(None,ge=0,le=100)
+    email:EmailStr|None = None     
+
+@app.put("/update/{student_id}")
+def update_student(
+    student_update:StudentUpdate,
+    student_id: str= Path(..., description= "The id of the student",example=["S001"])
+):
+    data = get_data()
+    if student_id not in data:
+        raise HTTPException(
+            status_code=404,
+            detail=f"student with id {student_id} not found"                )
+    existing= data[student_id]
+    
+    
